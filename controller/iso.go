@@ -130,6 +130,7 @@ func (v *vmctl) CheckISODownload(vm *VM, options *IsoOptions) ([]string, error) 
 				if err != nil {
 					return nil, Fatal(err)
 				}
+				log.Printf("isoPathname=%s\n", isoPathname)
 				exists, err := v.winexec.IsFile(isoPathname)
 				if err != nil {
 					return nil, Fatal(err)
