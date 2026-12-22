@@ -52,7 +52,7 @@ const (
 var vmx controller.Controller
 
 var rootCmd = &cobra.Command{
-	Version: "1.0.14",
+	Version: "1.0.15",
 	Use:     "vmx",
 	Short:   "control VMWare Workstation instances",
 	Long: `
