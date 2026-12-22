@@ -112,6 +112,7 @@ func (v *vmctl) CheckISODownload(vm *VM, options *IsoOptions) ([]string, error) 
 				if err != nil {
 					return nil, Fatal(err)
 				}
+				log.Printf("calling GetISO: isoPathname=%s url=%s\n", isoPathname, url)
 				err = v.winexec.GetISO(isoPathname, url, options.IsoCA, options.IsoClientCert, options.IsoClientKey, nil)
 				if err != nil {
 					return nil, Fatal(err)
