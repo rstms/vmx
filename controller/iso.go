@@ -56,6 +56,8 @@ func (v *vmctl) CheckISODownload(vm *VM, options *IsoOptions) ([]string, error) 
 	pathnames := []string{}
 	for _, url := range options.IsoFiles {
 
+		log.Printf("CheckISODownload: url=%s\n", url)
+
 		// generate normalized ISO pathname
 		_, filename := path.Split(url)
 		isoPathname, err := FormatIsoPathname(v.IsoPath, filename)
@@ -67,6 +69,9 @@ func (v *vmctl) CheckISODownload(vm *VM, options *IsoOptions) ([]string, error) 
 		if err != nil {
 			return nil, Fatal(err)
 		}
+
+		log.Printf("CheckISODownload: isoPathname=%s\n", isoPathname)
+		log.Printf("CheckISODownload: localController=%v\n", localController)
 
 		// if IsoFile is a URL, download the ISO
 		switch {
